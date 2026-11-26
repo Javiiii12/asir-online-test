@@ -219,6 +219,118 @@ export const questionsASGBD = {
                 explanation: "La distribución de código fuente permite compilar MySQL eligiendo opciones y características; la binaria ya viene precompilada. En Moodle la respuesta corta exige la cadena exacta «código fuente» sin punto final. Es la versión en respuesta corta de la pregunta «¿Qué tipo de instalación permite modificar características específicas?» de la Tarea 5."
             }
         ],
+        "Test 3": [
+            {
+                question: "La clasificación en modelo jerárquico, en red o relacional pertenecen al criterio por el que clasificamos en función del modelo _______.",
+                options: [
+                    "Lógico",
+                    "Físico",
+                    "Externo",
+                    "Conceptual"
+                ],
+                correct: 0,
+                explanation: "Jerárquico, en red y relacional son modelos LÓGICOS de datos: describen cómo se estructuran y relacionan los datos con independencia del almacenamiento físico. Nota: en el cuestionario original era una pregunta de completar sin opciones; aquí se ofrece como opción múltiple."
+            },
+            {
+                question: "Asociar cada uno de los ficheros LOG de MySQL con los eventos que guarda.",
+                match: {
+                    lefts: ["BINARY LOG", "GENERAL LOG", "SLOW QUERY LOG", "ERROR LOG"],
+                    rights: [
+                        "Consultas que han tardado en ejecutarse más tiempo de uno dado.",
+                        "Paradas del servidor.",
+                        "Sentencias ejecutadas sobre los datos.",
+                        "Conexiones realizadas."
+                    ],
+                    correct: [2, 3, 0, 1]
+                },
+                explanation: "BINARY LOG registra las sentencias que modifican datos (replicación y recuperación); GENERAL LOG, las conexiones y sentencias recibidas; SLOW QUERY LOG, las consultas que superan long_query_time; ERROR LOG, los arranques, paradas y errores críticos."
+            },
+            {
+                question: "El acceso de aplicaciones que usan BDR a datos XML es una tarea sencilla. ¿Verdadero o falso?",
+                options: [
+                    "Verdadero",
+                    "Falso"
+                ],
+                correct: 0,
+                explanation: "Verdadero. Las bases de datos relacionales (BDR) incorporan soporte nativo para XML (tipo de dato XML, funciones XPath/XQuery o mapeo de documentos a tablas), de modo que las aplicaciones pueden consultar esos datos sin apenas esfuerzo adicional."
+            },
+            {
+                question: "La forma más habitual de trabajar con un SGBD monocapa es a través de una estructura cliente-servidor. ¿Verdadero o falso?",
+                options: [
+                    "Verdadero",
+                    "Falso"
+                ],
+                correct: 1,
+                explanation: "Falso. Un SGBD monocapa concentra interfaz, lógica y datos en la misma máquina (Access, Base...), sin separación cliente-servidor. La arquitectura cliente-servidor aparece a partir de las dos capas."
+            },
+            {
+                question: "El modelo externo está formado por la unión de las vistas de usuario creadas en el SGBD. ¿Verdadero o falso?",
+                options: [
+                    "Verdadero",
+                    "Falso"
+                ],
+                correct: 0,
+                explanation: "Verdadero. El nivel externo de ANSI/SPARC lo constituye el conjunto de esquemas externos o vistas, cada una adaptada a un usuario o aplicación concreta."
+            },
+            {
+                question: "Relaciona cada uno de los parámetros siguientes con sus acciones.",
+                match: {
+                    lefts: ["Set nombre_variable.", "Al arrancar el servidor.", "Fichero de opciones.", "Con el servidor en marcha."],
+                    rights: [
+                        "Set nombre_variable = valor.",
+                        "Guardar la configuración.",
+                        "Se incluyen valores usando guiones.",
+                        "Configurar variables dinámicas."
+                    ],
+                    correct: [3, 2, 1, 0]
+                },
+                explanation: "Correspondencias según el criterio del test: «Set nombre_variable.» sirve para configurar variables dinámicas; al arrancar el servidor se incluyen valores usando guiones; el fichero de opciones (my.cnf) guarda la configuración de forma persistente; y con el servidor en marcha se emplea SET nombre_variable = valor."
+            },
+            {
+                question: "En una base de datos determinada puede haber:",
+                options: [
+                    "Un modelo interno y uno lógico, pero varios externos.",
+                    "Varios modelos internos y lógicos, pero solo uno externo.",
+                    "Un modelo interno, pero varios lógicos y externos.",
+                    "Varios modelos internos y externos, pero solo uno lógico."
+                ],
+                correct: 0,
+                explanation: "En ANSI/SPARC existe un único esquema interno (físico) y un único esquema conceptual/lógico, pero pueden definirse múltiples esquemas externos (vistas), uno por usuario o aplicación."
+            },
+            {
+                question: "En un SGBD de tres capas, las aplicaciones de usuario:",
+                options: [
+                    "Se ejecutan en el lado servidor.",
+                    "Cargan una copia de la base de datos en el cliente.",
+                    "Almacenan los datos en el cliente.",
+                    "Se ejecutan en el lado cliente."
+                ],
+                correct: 0,
+                explanation: "Según el criterio del test, en tres capas las aplicaciones de usuario se ejecutan en el lado servidor (servidor de aplicaciones, donde reside la lógica de negocio) y el cliente solo presenta la interfaz. Contrasta con el Test 2: en DOS capas las aplicaciones se ejecutan en el cliente."
+            },
+            {
+                question: "¿Cuáles son clasificaciones válidas de un SGBD?",
+                options: [
+                    "Número de conexiones concurrentes.",
+                    "Cantidad de idiomas que soporta.",
+                    "Número de servidores en los que corre.",
+                    "Modelo lógico."
+                ],
+                correct: [0, 2, 3],
+                explanation: "Un SGBD se clasifica por el número de usuarios/conexiones concurrentes (monousuario o multiusuario), por el número de servidores en que se ejecuta (monocapa, dos capas, distribuida) y por el modelo lógico empleado (relacional, jerárquico, en red, orientado a objetos...). El número de idiomas no es un criterio de clasificación."
+            },
+            {
+                question: "Escoge las sentencias que sean verdaderas:",
+                options: [
+                    "La lógica de negocio en un SGBD de dos capas se distribuye entre los clientes.",
+                    "La lógica de negocio determina las acciones a ejecutar en una situación determinada.",
+                    "No es relevante donde se sitúe la lógica de negocio.",
+                    "La lógica de negocio en un SGBD de dos capas se recoge en los directorios del servidor."
+                ],
+                correct: [0, 1],
+                explanation: "En dos capas la lógica de negocio se reparte entre los clientes (cliente pesado) y, por definición, es la que determina qué acciones ejecutar ante una situación dada. La c es falsa (sí importa dónde se ubica) y la d también (no se guarda en directorios del servidor)."
+            }
+        ],
         "Bloques UT1/Tarea 1": [
             {
                 question: "¿Qué formato adicional soporta MySQL además de SQL?",
