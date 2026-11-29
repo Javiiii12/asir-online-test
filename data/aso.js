@@ -437,6 +437,118 @@ export const questionsASO = {
                 correct: 1,
                 explanation: "Round Robin (RR) asigna a cada proceso un cuanto de tiempo; al agotarse, el planificador pasa al siguiente de la cola circular. FCFS, SJF y SRT no emplean cuanto (SRT es la variante expulsiva de SJF)."
             }
+        ],
+        "Test 2": [
+            {
+                question: "¿Cómo se ejecuta, por regla general, un demonio?",
+                options: [
+                    "En primer plano.",
+                    "En segundo plano.",
+                    "Lo hace tanto en primer como en segundo plano.",
+                    "Los demonios no pueden ejecutarse en ningún plano."
+                ],
+                correct: 1,
+                explanation: "Un demonio (daemon) es un proceso de servicio que se ejecuta en SEGUNDO PLANO, sin terminal asociada ni interacción directa con el usuario; arranca con el sistema y permanece a la espera de peticiones."
+            },
+            {
+                question: "¿Cuál de las siguientes operaciones NO podemos llevar a cabo a través del Monitor del sistema de GNU/Linux?",
+                options: [
+                    "Detener el proceso.",
+                    "Matar el proceso.",
+                    "Bloquear el proceso.",
+                    "Cambiar la prioridad del proceso."
+                ],
+                correct: 2,
+                explanation: "El Monitor del sistema permite detener/continuar, matar y cambiar la prioridad (nice) de un proceso, pero NO bloquearlo: el paso a bloqueado lo provoca el propio proceso al esperar un recurso o una operación de E/S."
+            },
+            {
+                question: "¿Qué origina la ejecución de la orden sudo renice -2 2222?",
+                options: [
+                    "Asignar prioridad 2 al proceso con PID 2222.",
+                    "Asignar prioridad -2 al proceso con PID 2222.",
+                    "Para ejecutar esta orden no es necesario utilizar sudo.",
+                    "Cambiar la prioridad del proceso de -2 a 2222."
+                ],
+                correct: 1,
+                explanation: "renice modifica la prioridad de un proceso ya en marcha: se asigna el valor nice -2 (más prioridad) al PID 2222. Hace falta sudo/root porque solo el administrador puede reducir el valor nice, es decir, aumentar la prioridad."
+            },
+            {
+                question: "¿Qué runlevel equivale a reiniciar?",
+                options: [
+                    "El runlevel 0.",
+                    "El runlevel 6.",
+                    "El runlevel 7.",
+                    "No existe un runlevel para tal cometido."
+                ],
+                correct: 1,
+                explanation: "El runlevel 6 reinicia el equipo; el 0 lo apaga, el 1 es monousuario/mantenimiento y el 5 el arranque gráfico habitual (visto en el Test 1)."
+            },
+            {
+                question: "¿Puede un proceso terminado volver a ejecutarse?",
+                options: [
+                    "No, no es posible.",
+                    "Sí, pero debe crearse de nuevo.",
+                    "Sí, pero debe pasar antes al estado bloqueado.",
+                    "No, porque pasa a memoria secundaria."
+                ],
+                correct: 0,
+                explanation: "Según el criterio del test, un proceso en estado terminado NO puede volver a ejecutarse: ha finalizado y se libera su PCB. Para ejecutar de nuevo ese programa hay que crear un proceso NUEVO, que es justo lo que describe la opción b, pero la plataforma marca la a."
+            },
+            {
+                question: "¿Cuántos Bloques de Control tiene un proceso con tres hilos?",
+                options: [
+                    "Uno que sirve para todos los hilos.",
+                    "Dos: uno para el proceso y otro para los hilos.",
+                    "Tres: uno para cada hilo.",
+                    "Cuatro: uno para el proceso y otro por cada hilo."
+                ],
+                correct: 3,
+                explanation: "Según el temario, el proceso tiene su PCB y cada hilo su propio bloque de control (TCB): con 3 hilos resultan 1 + 3 = 4 bloques de control."
+            },
+            {
+                question: "¿Cómo se denomina al suceso que origina un error en la ejecución de un proceso?",
+                options: [
+                    "Excepción.",
+                    "Interrupción.",
+                    "Bloqueo.",
+                    "Expropiación."
+                ],
+                correct: 0,
+                explanation: "Una excepción es un suceso generado por un error o condición anómala DENTRO del proceso en ejecución (división por cero, fallo de página, instrucción inválida...). La interrupción, en cambio, la origina un dispositivo externo."
+            },
+            {
+                question: "¿En cuántos estados puede estar a la vez un proceso?",
+                options: [
+                    "Como máximo en dos.",
+                    "No hay límite.",
+                    "Sólo puede estar en un estado a la vez.",
+                    "Depende del número de hilos."
+                ],
+                correct: 2,
+                explanation: "En el modelo de estados un proceso solo puede encontrarse en UN estado a la vez (nuevo, listo, ejecutando, bloqueado, terminado...); las transiciones entre ellos son excluyentes."
+            },
+            {
+                question: "¿Qué origina la ejecución de la orden pstree en GNU/Linux?",
+                options: [
+                    "El listado de los procesos en forma de árbol.",
+                    "El árbol de archivos del sistema.",
+                    "Los procesos en ejecución y el plano en el que están.",
+                    "Esta orden no existe en GNU/Linux."
+                ],
+                correct: 0,
+                explanation: "pstree muestra la jerarquía de procesos en forma de árbol, con sus relaciones padre-hijo. El árbol de archivos lo muestra tree y el plano de ejecución no lo indica pstree."
+            },
+            {
+                question: "¿Cuántos procesos son necesarios para hacer un cambio de contexto?",
+                options: [
+                    "Dos procesos.",
+                    "Al menos dos procesos.",
+                    "Menos de dos procesos.",
+                    "El cambio de contexto se hace entre hilos, no entre procesos."
+                ],
+                correct: 0,
+                explanation: "La respuesta oficial es «Dos procesos»: el cambio de contexto se produce entre el que sale de la CPU y el que entra (P1 → P2, como en el Test 1). Ojo: en el envío original se marcó «Al menos dos procesos» y la plataforma lo puntuó como incorrecto, aunque conceptualmente sea razonable."
+            }
         ]
     }
 };
