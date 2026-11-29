@@ -549,6 +549,118 @@ export const questionsASO = {
                 correct: 0,
                 explanation: "La respuesta oficial es «Dos procesos»: el cambio de contexto se produce entre el que sale de la CPU y el que entra (P1 → P2, como en el Test 1). Ojo: en el envío original se marcó «Al menos dos procesos» y la plataforma lo puntuó como incorrecto, aunque conceptualmente sea razonable."
             }
+        ],
+        "Test 3": [
+            {
+                question: "¿Cuál de los siguientes NO es un tipo de proceso?",
+                options: [
+                    "Independiente.",
+                    "Cooperativo.",
+                    "Coexistente.",
+                    "Competitivo."
+                ],
+                correct: 2,
+                explanation: "Según la clasificación por su relación con otros procesos, los tipos son independiente, cooperativo y competitivo. «Coexistente» no figura como tipo de proceso."
+            },
+            {
+                question: "¿Qué significa que un algoritmo sigue política expropiativa?",
+                options: [
+                    "Que los procesos pueden eliminarse en cualquier momento.",
+                    "Que puede retirarse el acceso a un recurso en cualquier momento.",
+                    "Que el intercambio de procesos entre colas no es restringido.",
+                    "Que se puede limitar el espacio en memoria de un proceso."
+                ],
+                correct: 1,
+                explanation: "Una política expropiativa (preemptive) permite al planificador retirar a un proceso el acceso a la CPU o a un recurso en cualquier instante, sin esperar a que lo libere voluntariamente, para cedérselo a otro proceso."
+            },
+            {
+                question: "¿Qué planificador gestiona los procesos que pasarán a estado ejecución?",
+                options: [
+                    "El planificador de largo plazo.",
+                    "El planificador de medio plazo.",
+                    "El planificador de corto plazo.",
+                    "No existe tal planificador."
+                ],
+                correct: 2,
+                explanation: "El planificador de corto plazo (CPU scheduler / dispatcher) elige qué proceso de la cola de listos pasa a ejecución. El de largo plazo controla la admisión de nuevos procesos y el de medio plazo gestiona la suspensión e intercambio con memoria secundaria."
+            },
+            {
+                question: "¿Qué orden utilizaríamos en Windows para terminar el proceso con PID 1234?",
+                options: [
+                    "taskkill 1234.",
+                    "kill sigterm 1234.",
+                    "taskkill /pid 1234.",
+                    "sudo kill sigterm 1234."
+                ],
+                correct: 2,
+                explanation: "En Windows se utiliza taskkill con el modificador /pid: taskkill /pid 1234 (opcionalmente /f para forzar). kill y SIGTERM son propios de GNU/Linux y sudo no es una orden de Windows."
+            },
+            {
+                question: "¿Cuál de los siguientes algoritmos es expropiativo?",
+                options: [
+                    "FCFS.",
+                    "RR.",
+                    "SJF.",
+                    "SRT."
+                ],
+                correct: 3,
+                explanation: "SRT (Shortest Remaining Time First) es la variante expropiativa de SJF: si llega un proceso con menor tiempo restante, se retira la CPU al que está ejecutando. Nota: RR también se considera expropiativo en muchos temarios por el cuanto (como vimos en el Test 1), pero este test marca SRT como respuesta."
+            },
+            {
+                question: "¿Qué es un proceso?",
+                options: [
+                    "Un fragmento de programa en ejecución.",
+                    "Un método para gestionar el sistema operativo.",
+                    "La forma en que se maneja un recurso.",
+                    "El mecanismo de planificación de la memoria."
+                ],
+                correct: 0,
+                explanation: "Un proceso es un programa (o parte de él) en ejecución, con su propio espacio de direcciones, contador de programa, pila, registros y bloque de control (PCB). No es un mecanismo de gestión ni un planificador de memoria."
+            },
+            {
+                question: "¿Cuál de los siguientes procesos suele originarse por fallos en la programación?",
+                options: [
+                    "Proceso zombie.",
+                    "Proceso huérfano.",
+                    "Proceso retrasado.",
+                    "Este tipo de situación nunca puede darse."
+                ],
+                correct: 0,
+                explanation: "Un proceso zombie ya ha terminado pero conserva su entrada en la tabla de procesos porque su padre no ha recogido el estado con wait(). Suele deberse a un descuido de programación en el padre, que no libera a sus hijos."
+            },
+            {
+                question: "¿Cómo se llama al proceso que finaliza más tarde que su proceso padre?",
+                options: [
+                    "Proceso zombie.",
+                    "Proceso huérfano.",
+                    "Proceso retrasado.",
+                    "Este tipo de situación nunca puede darse."
+                ],
+                correct: 1,
+                explanation: "Un proceso huérfano es aquel cuyo padre termina antes que él; el sistema lo adopta (init/systemd, PID 1), que se encarga de recoger su estado. No debe confundirse con el zombie, que sí ha terminado pero no ha sido recogido."
+            },
+            {
+                question: "Cuando un proceso pasa al estado de suspendido…",
+                options: [
+                    "Se mantiene en memoria principal.",
+                    "Se vuelca a la memoria caché.",
+                    "Se vuelca a la memoria secundaria.",
+                    "su ubicación en memoria depende del resto de procesos."
+                ],
+                correct: 2,
+                explanation: "En el modelo de 7 estados, suspender un proceso implica sacarlo de memoria principal y volcarlo a memoria secundaria (swap / área de intercambio), liberando RAM. Volverá con una operación de reanudación (resume)."
+            },
+            {
+                question: "¿Qué combinación de teclas abre directamente en Windows la herramienta de administración de tareas?",
+                options: [
+                    "Ctrl+Alt+Supr.",
+                    "Ctrl+Shift+Supr.",
+                    "Ctrl+Mays+Esc.",
+                    "Ctrl+Alt+Intro."
+                ],
+                correct: 2,
+                explanation: "Ctrl+Mays+Esc (Ctrl+Shift+Esc) abre DIRECTAMENTE el Administrador de tareas. Ctrl+Alt+Supr muestra primero la pantalla de seguridad y requiere elegir la opción; las otras dos combinaciones no son válidas."
+            }
         ]
     }
 };
