@@ -323,5 +323,120 @@ export const questionsASO = {
                 explanation: "La respuesta oficial es la c: para administrar remotamente hace falta que el equipo esté integrado en el dominio (dado de alta en el DC) y que el cortafuegos permita el tráfico de administración (RPC/WMI, administración remota, etc.)."
             }
         ]
+    },
+
+    "Unidad de Trabajo 2.- Administración de procesos del sistema": {
+        "Test 1": [
+            {
+                question: "¿En qué plano se encuentra la aplicación con la que está interactuando el usuario?",
+                options: [
+                    "En primer plano.",
+                    "En segundo plano.",
+                    "Indistintamente, en primer o en segundo plano.",
+                    "Dependerá del número de aplicaciones abiertas en ese momento."
+                ],
+                correct: 0,
+                explanation: "La aplicación con la que interactúa el usuario en ese instante está en PRIMER PLANO (foreground): tiene el foco y recibe la entrada de teclado/ratón. El resto de tareas quedan en segundo plano."
+            },
+            {
+                question: "¿En qué modelo de estados se añade como novedad el estado terminado?",
+                options: [
+                    "En el modelo de 3 estados.",
+                    "En el modelo de 5 estados.",
+                    "En el modelo de 7 estados.",
+                    "En el modelo de 9 estados."
+                ],
+                correct: 1,
+                explanation: "El modelo de 5 estados añade, respecto al de 3 (listo, ejecutando, bloqueado), los estados «nuevo» y «terminado» (también llamado de salida o exit). El de 7 incorpora además la suspensión (listo/bloqueado suspendidos)."
+            },
+            {
+                question: "¿Cuántos hilos pueden estar en ejecución en un sistema operativo multihilo?",
+                options: [
+                    "Sólo uno.",
+                    "Más de uno.",
+                    "Dependerá del espacio de memoria disponible.",
+                    "Dependerá del tipo de microprocesador."
+                ],
+                correct: 0,
+                explanation: "Según el criterio del test, en un instante dado solo hay UN hilo en ejecución por núcleo/procesador; los demás permanecen listos o bloqueados esperando a ser planificados. Ojo: en el envío original se marcó «Más de uno» y la plataforma lo puntuó como incorrecto, aunque un sistema multihilo pueda tener muchos hilos vivos."
+            },
+            {
+                question: "¿Qué archivo está considerado el núcleo del sistema operativo Windows?",
+                options: [
+                    "Winlogon.exe.",
+                    "Ntoskrnl.exe.",
+                    "Winload.exe.",
+                    "Kernel.exe."
+                ],
+                correct: 1,
+                explanation: "Ntoskrnl.exe (NT Operating System Kernel) es la imagen del núcleo de Windows, cargada por Winload.exe durante el arranque. Winlogon.exe gestiona el inicio de sesión y Kernel.exe no es el núcleo de Windows NT."
+            },
+            {
+                question: "¿En qué runlevel inicia típicamente un usuario?",
+                options: [
+                    "En el runlevel 1.",
+                    "En el runlevel 3.",
+                    "En el runlevel 5.",
+                    "En el runlevel 6."
+                ],
+                correct: 2,
+                explanation: "El runlevel 5 es el modo multiusuario con entorno gráfico, que es donde arranca típicamente un usuario de escritorio. El 3 es multiusuario solo en consola, el 1 es monousuario/mantenimiento y el 6 reinicia el equipo."
+            },
+            {
+                question: "¿Si el proceso holamundo está en segundo plano y ejecutamos la orden bg holamundo, qué sucede?",
+                options: [
+                    "Que el proceso holamundo pasa a primer plano.",
+                    "Que el proceso holamundo se mantiene en segundo plano.",
+                    "Que el proceso holamundo pasa a primer plano y después a segundo plano.",
+                    "Que se generará un fallo en la ejecución de la orden."
+                ],
+                correct: 1,
+                explanation: "bg reanuda en SEGUNDO PLANO un trabajo que estaba detenido. Si el proceso ya se encontraba en segundo plano, la orden no cambia su estado y sigue ahí. Para traerlo al frente se utiliza fg."
+            },
+            {
+                question: "¿Dónde se alojan los enlaces de los scripts que se ejecutarían al iniciarse el sistema con runlevel 2?",
+                options: [
+                    "En /etc/init.d.",
+                    "En /etc/runlevels.",
+                    "En /etc/rc2.d.",
+                    "En /etc/inittab."
+                ],
+                correct: 2,
+                explanation: "En SysVinit los enlaces simbólicos de cada nivel de ejecución se guardan en /etc/rcN.d (aquí /etc/rc2.d). /etc/init.d contiene los scripts originales y /etc/inittab define el runlevel por defecto."
+            },
+            {
+                question: "¿Cómo se identificaría al proceso raíz?",
+                options: [
+                    "Con el PPID.",
+                    "Con el PID.",
+                    "Con el PID y el PPID.",
+                    "El proceso raíz, al ser único, no necesita identificadores."
+                ],
+                correct: 1,
+                explanation: "El proceso raíz (init o systemd, PID 1) se identifica por su PID. El PPID es el identificador del proceso PADRE, y el proceso raíz no tiene padre propio, por lo que no se usa para identificarlo. Ojo: en el envío original se marcó otra opción y la plataforma lo puntuó como incorrecto."
+            },
+            {
+                question: "En un cambio de contexto del proceso P1 por el proceso P2 …",
+                options: [
+                    "El volcado de P1 se hace antes del de P2.",
+                    "El volcado de P2 se hace antes del de P1.",
+                    "El volcado de los procesos se hace a la vez.",
+                    "El orden de volcado lo decide el propio usuario."
+                ],
+                correct: 0,
+                explanation: "En un cambio de contexto primero se salva (volcado) el estado del proceso que abandona la CPU, P1, y después se restaura el contexto del que entra, P2."
+            },
+            {
+                question: "¿Cuál de los siguientes algoritmos de planificación utiliza el cuanto?",
+                options: [
+                    "FCFS.",
+                    "RR.",
+                    "SJF.",
+                    "SRT."
+                ],
+                correct: 1,
+                explanation: "Round Robin (RR) asigna a cada proceso un cuanto de tiempo; al agotarse, el planificador pasa al siguiente de la cola circular. FCFS, SJF y SRT no emplean cuanto (SRT es la variante expulsiva de SJF)."
+            }
+        ]
     }
 };
