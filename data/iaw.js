@@ -7,12 +7,12 @@ export const questionsIAW = {
             {
                 question: "¿Cuál es el comando correcto para iniciar el servicio MySQL/MariaDB en Ubuntu?",
                 options: [
-                    "sudo systemctl start mysql",
-                    "sudo service mysql stop",
                     "sudo systemctl enable mysql",
-                    "sudo mysql -v"
+                    "sudo systemctl start mysql",
+                    "sudo mysql -v",
+                    "sudo service mysql stop"
                 ],
-                correct: 0,
+                correct: 1,
                 explanation: "systemd es el gestor de servicios de Ubuntu: systemctl start mysql arranca el servicio. enable solo lo habilita para el arranque, stop lo detiene y mysql -v muestra la versión del cliente."
             },
             {
@@ -29,34 +29,34 @@ export const questionsIAW = {
             {
                 question: "¿Cuál es el puerto por defecto que usa Apache para servir contenido web?",
                 options: [
-                    "80",
                     "8080",
                     "443",
-                    "3306"
+                    "3306",
+                    "80"
                 ],
-                correct: 0,
+                correct: 3,
                 explanation: "El puerto por defecto de HTTP es el 80. El 443 corresponde a HTTPS, el 3306 a MySQL/MariaDB y el 8080 es una alternativa habitual. Nota: en el cuestionario original era una pregunta de respuesta corta (80); aquí se ofrece como opción múltiple."
             },
             {
                 question: "¿Cuál es el comando correcto para instalar una extensión de PHP en Ubuntu?",
                 options: [
-                    "sudo apt install php-[nombre-extensión]",
+                    "sudo apt install php-extension",
                     "sudo yum install php-[nombre-extensión]",
-                    "sudo pacman -S php-[nombre-extensión]",
-                    "sudo apt install php-extension"
+                    "sudo apt install php-[nombre-extensión]",
+                    "sudo pacman -S php-[nombre-extensión]"
                 ],
-                correct: 0,
+                correct: 2,
                 explanation: "En Ubuntu/Debian el gestor de paquetes es apt: sudo apt install php-<extensión> (por ejemplo php-mysql). yum es de RHEL/Fedora, pacman de Arch y «php-extension» no es un nombre de paquete real."
             },
             {
                 question: "¿Cuál es el comando para instalar MariaDB en Ubuntu?",
                 options: [
-                    "sudo apt install mariadb-server",
-                    "sudo yum install mariadb-server",
                     "sudo pacman -S mariadb-server",
-                    "sudo systemctl install mariadb"
+                    "sudo apt install mariadb-server",
+                    "sudo systemctl install mariadb",
+                    "sudo yum install mariadb-server"
                 ],
-                correct: 0,
+                correct: 1,
                 explanation: "En Ubuntu se instala con sudo apt install mariadb-server. yum y pacman pertenecen a otras distribuciones, y systemctl no instala paquetes: gestiona servicios."
             },
             {
@@ -73,30 +73,30 @@ export const questionsIAW = {
             {
                 question: "PHP es un lenguaje de programación de código abierto que se utiliza principalmente para el desarrollo web.",
                 options: [
-                    "Verdadero",
-                    "Falso"
+                    "Falso",
+                    "Verdadero"
                 ],
-                correct: 0,
+                correct: 1,
                 explanation: "Verdadero. PHP es de código abierto y está orientado principalmente al desarrollo web del lado del servidor."
             },
             {
                 question: "¿Qué método es el recomendado para instalar PHP en Windows?",
                 options: [
-                    "Usar XAMPP o WAMP",
+                    "Usar PowerShell",
                     "Descargar PHP desde la web oficial y configurarlo manualmente",
-                    "Instalarlo con apt-get",
-                    "Usar PowerShell"
+                    "Usar XAMPP o WAMP",
+                    "Instalarlo con apt-get"
                 ],
-                correct: 0,
+                correct: 2,
                 explanation: "La respuesta recomendada es usar un paquete integrado como XAMPP o WAMP, que incluye Apache, PHP y MariaDB/MySQL listos para funcionar en Windows. apt-get no existe en Windows y la configuración manual es bastante más laboriosa."
             },
             {
                 question: "Una vez instalado y ejecutado Apache, es posible acceder al servidor web ingresando http://localhost en un navegador.",
                 options: [
-                    "Verdadero",
-                    "Falso"
+                    "Falso",
+                    "Verdadero"
                 ],
-                correct: 0,
+                correct: 1,
                 explanation: "Verdadero. Con Apache en marcha, http://localhost (puerto 80) muestra la página por defecto del servidor web."
             },
             {
@@ -126,34 +126,34 @@ export const questionsIAW = {
             {
                 question: "Después de instalar PHP en Ubuntu, ¿qué comando se debe usar para reiniciar Apache y aplicar los cambios?",
                 options: [
-                    "sudo systemctl restart apache2",
                     "sudo systemctl start apache2",
                     "sudo systemctl restart mysql",
-                    "sudo service apache2 reload"
+                    "sudo service apache2 reload",
+                    "sudo systemctl restart apache2"
                 ],
-                correct: 0,
+                correct: 3,
                 explanation: "Tras instalar PHP hay que reiniciar Apache para que cargue el módulo: sudo systemctl restart apache2. Nota: en el cuestionario original era una pregunta de respuesta corta; aquí se ofrece como opción múltiple."
             },
             {
                 question: "¿Qué comando permite habilitar Apache para que se inicie automáticamente con el sistema?",
                 options: [
-                    "sudo systemctl enable apache2",
+                    "sudo service apache2 start",
                     "sudo apache2ctl enable",
-                    "sudo apache2 -enable",
-                    "sudo service apache2 start"
+                    "sudo systemctl enable apache2",
+                    "sudo apache2 -enable"
                 ],
-                correct: 0,
+                correct: 2,
                 explanation: "systemctl enable apache2 crea los enlaces para que el servicio arranque automáticamente con el sistema. Ojo: enable no lo inicia en ese momento; para eso está start."
             },
             {
                 question: "¿Cuál es el comando que te permite verificar si Apache está corriendo?",
                 options: [
-                    "sudo systemctl status apache2",
-                    "sudo service apache2 install",
                     "sudo systemctl enable apache2",
-                    "sudo apache2 -v"
+                    "sudo systemctl status apache2",
+                    "sudo apache2 -v",
+                    "sudo service apache2 install"
                 ],
-                correct: 0,
+                correct: 1,
                 explanation: "systemctl status apache2 muestra si el servicio está activo, su PID y las últimas líneas de log. apache2 -v solo muestra la versión y enable lo habilita para el arranque."
             },
             {
@@ -168,30 +168,30 @@ export const questionsIAW = {
             {
                 question: "En Windows, puedes administrar MySQL usando el \"MySQL Workbench\" para tareas gráficas y SQL.",
                 options: [
-                    "Verdadero",
-                    "Falso"
+                    "Falso",
+                    "Verdadero"
                 ],
-                correct: 0,
+                correct: 1,
                 explanation: "Verdadero. MySQL Workbench es la herramienta gráfica oficial para diseñar esquemas, ejecutar consultas SQL y gestionar usuarios, disponible también en Windows."
             },
             {
                 question: "¿Qué comando se usa para verificar el estado de MySQL/MariaDB en Ubuntu?",
                 options: [
-                    "sudo systemctl status mysql",
+                    "sudo service check mysql",
                     "sudo systemctl mysql check",
-                    "sudo mysql status",
-                    "sudo service check mysql"
+                    "sudo systemctl status mysql",
+                    "sudo mysql status"
                 ],
-                correct: 0,
+                correct: 2,
                 explanation: "systemctl status mysql consulta el estado del servicio MariaDB/MySQL en Ubuntu. Es el equivalente a la P4 de este mismo test, pero sobre el servicio de base de datos."
             },
             {
                 question: "MySQL y MariaDB son sistemas gestores de bases de datos relacionales.",
                 options: [
-                    "Verdadero",
-                    "Falso"
+                    "Falso",
+                    "Verdadero"
                 ],
-                correct: 0,
+                correct: 1,
                 explanation: "Verdadero. Ambos son SGBD relacionales (MariaDB es un fork de MySQL), usan SQL y organizan la información en tablas, filas y columnas."
             },
             {
@@ -206,10 +206,10 @@ export const questionsIAW = {
             {
                 question: "El comando sudo systemctl status apache2 muestra el estado actual del servicio Apache.",
                 options: [
-                    "Verdadero",
-                    "Falso"
+                    "Falso",
+                    "Verdadero"
                 ],
-                correct: 0,
+                correct: 1,
                 explanation: "Verdadero. systemctl status apache2 informa del estado actual del servicio (active/inactive, PID y logs recientes). Es prácticamente la misma comprobación que la P4 de este test, planteada como Verdadero/Falso."
             }
         ],
@@ -235,12 +235,12 @@ export const questionsIAW = {
             {
                 question: "¿Cuál es el comando correcto para verificar la versión de PHP instalada en Ubuntu?",
                 options: [
-                    "php -v",
-                    "php --version",
                     "php -info",
-                    "sudo systemctl php -v"
+                    "php -v",
+                    "sudo systemctl php -v",
+                    "php --version"
                 ],
-                correct: 0,
+                correct: 1,
                 explanation: "php -v muestra la versión del intérprete. Ojo: php --version también funciona en la práctica, pero el test marca php -v. «php -info» no es válido (sería php -i o phpinfo()) y systemctl no ejecuta binarios de usuario."
             },
             {
@@ -257,30 +257,30 @@ export const questionsIAW = {
             {
                 question: "En Windows, el archivo php.ini se encuentra normalmente dentro de la carpeta donde PHP fue instalado.",
                 options: [
-                    "Verdadero",
-                    "Falso"
+                    "Falso",
+                    "Verdadero"
                 ],
-                correct: 0,
+                correct: 1,
                 explanation: "Verdadero. En Windows PHP busca php.ini en su propio directorio de instalación (junto a php.exe); con XAMPP suele estar en la carpeta xampp/php."
             },
             {
                 question: "Para instalar MySQL en Windows, es necesario habilitar Windows Subsystem for Linux (WSL).",
                 options: [
-                    "Verdadero",
-                    "Falso"
+                    "Falso",
+                    "Verdadero"
                 ],
-                correct: 1,
+                correct: 0,
                 explanation: "Falso. MySQL/MariaDB dispone de instalador nativo para Windows (MSI o ZIP) y no necesita WSL; WSL solo haría falta para ejecutar la edición de Linux dentro de Windows."
             },
             {
                 question: "¿Cuál es el puerto por defecto que usa MySQL/MariaDB para escuchar conexiones entrantes?",
                 options: [
-                    "3306",
-                    "3307",
                     "80",
-                    "5432"
+                    "3306",
+                    "5432",
+                    "3307"
                 ],
-                correct: 0,
+                correct: 1,
                 explanation: "El puerto por defecto de MySQL/MariaDB es el 3306. El 80 es HTTP, el 5432 de PostgreSQL y el 3307 se usa a veces para una segunda instancia. Nota: en el cuestionario original era una pregunta de respuesta corta; aquí se ofrece como opción múltiple."
             },
             {
@@ -297,23 +297,23 @@ export const questionsIAW = {
             {
                 question: "¿Cuál es el comando para iniciar el servicio Apache en Linux?",
                 options: [
-                    "sudo systemctl start apache2",
                     "sudo service apache2 stop",
                     "sudo systemctl status apache2",
-                    "sudo apache2ctl -k stop"
+                    "sudo apache2ctl -k stop",
+                    "sudo systemctl start apache2"
                 ],
-                correct: 0,
+                correct: 3,
                 explanation: "systemctl start apache2 inicia el servicio con systemd. status solo consulta el estado y las opciones con stop lo detienen."
             },
             {
                 question: "¿Qué comando se usa para acceder a la consola de MySQL desde la terminal en Ubuntu?",
                 options: [
-                    "mysql -u root -p",
+                    "sudo systemctl start mysql",
                     "sudo mysql",
-                    "mysql -u root",
-                    "sudo systemctl start mysql"
+                    "mysql -u root -p",
+                    "mysql -u root"
                 ],
-                correct: 0,
+                correct: 2,
                 explanation: "La respuesta oficial es mysql -u root -p: indica el usuario y solicita la contraseña. Ojo: en el envío original se respondió «sudo mysql» y la plataforma lo puntuó como incorrecto, aunque en Ubuntu con el plugin auth_socket suele funcionar sin contraseña. Nota: era respuesta corta en el cuestionario; aquí se ofrece como opción múltiple."
             }
         ]
