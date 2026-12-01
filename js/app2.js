@@ -1,14 +1,14 @@
-import { questionsPAR } from '../data/par.js?v=2.56';
-import { questionsFH } from '../data/fh.js?v=2.56';
-import { questionsDIG } from '../data/dig.js?v=2.56';
-import { questionsSOS } from '../data/sos.js?v=2.56';
-import { questionsGBD } from '../data/gbd.js?v=2.56';
-import { questionsISO } from '../data/iso.js?v=2.56';
-import { questionsASGBD } from '../data/asgbd.js?v=2.56';
-import { questionsCID } from '../data/cid.js?v=2.56';
-import { questionsASO } from '../data/aso.js?v=2.56';
-import { questionsIAW } from '../data/iaw.js?v=2.56';
-import { questionsSRI } from '../data/sri.js?v=2.56';
+import { questionsPAR } from '../data/par.js?v=2.57';
+import { questionsFH } from '../data/fh.js?v=2.57';
+import { questionsDIG } from '../data/dig.js?v=2.57';
+import { questionsSOS } from '../data/sos.js?v=2.57';
+import { questionsGBD } from '../data/gbd.js?v=2.57';
+import { questionsISO } from '../data/iso.js?v=2.57';
+import { questionsASGBD } from '../data/asgbd.js?v=2.57';
+import { questionsCID } from '../data/cid.js?v=2.57';
+import { questionsASO } from '../data/aso.js?v=2.57';
+import { questionsIAW } from '../data/iaw.js?v=2.57';
+import { questionsSRI } from '../data/sri.js?v=2.57';
 
 // Adaptador: convierte el diccionario de temas en la estructura de la app.
 // Una clave de test con formato "Carpeta/Nombre" genera una carpeta desplegable

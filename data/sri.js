@@ -434,6 +434,118 @@ export const questionsSRI = {
                 correct: 0,
                 explanation: "La serie 5xx (500 Internal Server Error, 503 Service Unavailable...) señala errores producidos EN el servidor. La serie 4xx son errores del cliente (404 Not Found), 3xx redirecciones, 2xx éxito y 1xx mensajes informativos. Nota: era respuesta corta; aquí se ofrece como opción múltiple."
             }
+        ],
+        "Test 2": [
+            {
+                question: "Señala cuáles de los siguientes datos forman parte de la línea de respuesta de un mensaje de respuesta HTTP.",
+                options: [
+                    "Método de la respuesta.",
+                    "Cabecera de la respuesta.",
+                    "Descripción de la respuesta.",
+                    "Cuerpo de la respuesta.",
+                    "Código de la respuesta.",
+                    "Versión del protocolo."
+                ],
+                correct: [2, 4, 5],
+                explanation: "La línea de estado (status line) sigue el formato «Versión Código Descripción», por ejemplo HTTP/1.1 200 OK: versión del protocolo, código de estado y frase descriptiva. El método pertenece a la línea de PETICIÓN; las cabeceras y el cuerpo van en bloques posteriores. Hay que marcar c, e y f."
+            },
+            {
+                question: "Indica cuáles de los siguientes archivos se tienen que enviar a una Autoridad de Certificación para que nos emita un Certificado Digital.",
+                options: [
+                    "De clave privada.",
+                    "De conexión SSL.",
+                    "De autofirma.",
+                    "De petición de firma.",
+                    "De clave pública.",
+                    "De cifrado."
+                ],
+                correct: [3],
+                explanation: "Pregunta corregida: aunque es de casillas, la ÚNICA respuesta válida es «De petición de firma» (CSR, Certificate Signing Request), que ya incorpora internamente la clave pública junto con los datos identificativos del servidor; por eso no se adjunta un archivo de clave pública aparte (la plataforma la marca como incorrecta). La clave privada NUNCA se envía a la CA."
+            },
+            {
+                question: "Por defecto un servidor HTTPS escucha en el puerto:",
+                options: [
+                    "8080.",
+                    "63.",
+                    "80.",
+                    "443."
+                ],
+                correct: 3,
+                explanation: "El puerto estándar para HTTPS (HTTP sobre TLS/SSL) es el 443; el 80 es HTTP sin cifrar, el 8080 se usa como alternativa de desarrollo/proxy y el 63 no es un puerto web."
+            },
+            {
+                question: "Podemos saber los módulos Apache que están activados mediante el contenido de la carpeta:",
+                options: [
+                    "/usr/lib/apache2/mods.",
+                    "/etc/apache2/mods-enabled.",
+                    "/usr/lib/apache2/activated-mods.",
+                    "/etc/apache2/mods-available."
+                ],
+                correct: 1,
+                explanation: "En Debian/Ubuntu, /etc/apache2/mods-enabled contiene los enlaces simbólicos de los módulos ACTIVOS, mientras que /etc/apache2/mods-available guarda todos los disponibles. Son precisamente los enlaces que crea a2enmod y retira a2dismod (Test 1)."
+            },
+            {
+                question: "Hay mensajes de petición HTTP que incluyen información en el cuerpo del mensaje y otros que no. ¿Verdadero o Falso?",
+                options: [
+                    "Verdadero",
+                    "Falso"
+                ],
+                correct: 0,
+                explanation: "Verdadero. GET y HEAD envían los parámetros en la propia URL y no llevan cuerpo; POST y PUT sí transportan datos en el cuerpo de la petición."
+            },
+            {
+                question: "¿Cuál de los siguientes no es un método de petición HTTP?",
+                options: [
+                    "INFO.",
+                    "HEAD.",
+                    "POST.",
+                    "GET."
+                ],
+                correct: 0,
+                explanation: "GET, POST y HEAD son métodos estándar definidos en el protocolo HTTP. INFO no existe; para obtener información del servidor/recurso se usan OPTIONS, TRACE o HEAD."
+            },
+            {
+                question: "En la directiva \"DirectoryIndex\" sólo se puede especificar el nombre de un archivo. ¿Verdadero o Falso?",
+                options: [
+                    "Verdadero",
+                    "Falso"
+                ],
+                correct: 1,
+                explanation: "Falso. DirectoryIndex admite VARIOS nombres separados por espacios (por ejemplo DirectoryIndex index.html index.php) y Apache los prueba en el orden indicado hasta encontrar el primero que exista."
+            },
+            {
+                question: "Cuando se establece en Apache un sistema de autenticación para el acceso a una determinada carpeta, el nombre de los usuarios que pueden acceder y sus contraseñas se encuentran almacenadas en un archivo de la carpeta llamado:",
+                options: [
+                    "userdir.",
+                    "auth_basic.",
+                    ".htpasswd.",
+                    ".htaccess."
+                ],
+                correct: 2,
+                explanation: ".htpasswd guarda las credenciales (usuarios y contraseñas cifradas), mientras que .htaccess contiene las directivas que configuran la restricción (AuthType, AuthName, AuthUserFile, Require...). No confundir ambos."
+            },
+            {
+                question: "El encabezado Date de una respuesta HTTP indica:",
+                options: [
+                    "La fecha y hora en que ha terminado el envío del recurso solicitado.",
+                    "La fecha y hora en que se recibió la petición.",
+                    "La fecha y hora en que comenzó el envío del recurso solicitado.",
+                    "La fecha y hora en que se inició el envío de la petición correspondiente a la respuesta."
+                ],
+                correct: 2,
+                explanation: "La cabecera Date registra el instante en que el servidor origina el mensaje de respuesta y comienza su transmisión hacia el cliente; no indica cuándo se recibió la petición ni cuándo terminó el envío."
+            },
+            {
+                question: "La directiva de Apache que establecería que por defecto se entregue a los clientes web el archivo principal.html cuando estos no especifiquen ningún archivo en la URL es:",
+                options: [
+                    "PrimaryDocument.",
+                    "DocumentRoot.",
+                    "DirectoryIndex.",
+                    "ServerRoot."
+                ],
+                correct: 2,
+                explanation: "Con DirectoryIndex principal.html, Apache sirve ese archivo automáticamente cuando el cliente solicita solo la ruta de un directorio. DocumentRoot define la raíz del sitio, ServerRoot el directorio de configuración del servidor y PrimaryDocument no existe como directiva."
+            }
         ]
     }
 };
