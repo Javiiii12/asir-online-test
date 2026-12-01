@@ -546,6 +546,116 @@ export const questionsSRI = {
                 correct: 2,
                 explanation: "Con DirectoryIndex principal.html, Apache sirve ese archivo automáticamente cuando el cliente solicita solo la ruta de un directorio. DocumentRoot define la raíz del sitio, ServerRoot el directorio de configuración del servidor y PrimaryDocument no existe como directiva."
             }
+        ],
+        "Test 3": [
+            {
+                question: "El sistema que sirve para establecer en un servidor HTTP desde qué equipos se podrían visitar las páginas web que hay en una determinada carpeta del servidor, es un sistema de:",
+                options: [
+                    "Control de acceso.",
+                    "Autorización.",
+                    "Autenticación.",
+                    "Confidencialidad."
+                ],
+                correct: 0,
+                explanation: "El control de acceso restringe o permite la entrada a un directorio según el ORIGEN de la petición (IP, subred o nombre de dominio del cliente). La autenticación, en cambio, identifica al usuario mediante credenciales (usuario/contraseña en .htpasswd, como vimos en el Test 2)."
+            },
+            {
+                question: "La carpeta /etc/apache2/mods-available del servidor Apache contiene:",
+                options: [
+                    "Archivos de configuración de los módulos Apache.",
+                    "Enlaces a los archivos de carga de los módulos Apache.",
+                    "Los archivos de código fuente de los módulos Apache.",
+                    "Los módulos Apache compilados."
+                ],
+                correct: 0,
+                explanation: "mods-available guarda los ficheros de configuración (.conf) y de carga (.load) de TODOS los módulos instalados. Los enlaces simbólicos de los activos están en mods-enabled (Test 2) y los binarios compilados (.so) en /usr/lib/apache2/modules."
+            },
+            {
+                question: "En los sistemas Linux Debian/Ubuntu se establece por defecto que el archivo principal de configuración del servidor Apache:",
+                options: [
+                    "Se encuentra en /var/www se llama index.html.",
+                    "Se encuentra en /etc/apache2 y se llama http.conf.",
+                    "Se encuentra en /etc/apache2 y se llama apache2.conf.",
+                    "Se encuentra en /etc/apache2/sites-available y se llama default.conf."
+                ],
+                correct: 2,
+                explanation: "En Debian/Ubuntu el fichero maestro es /etc/apache2/apache2.conf; en las distribuciones basadas en Red Hat se llama httpd.conf. /var/www es el DocumentRoot por defecto, no un archivo de configuración, y sites-available guarda la definición de los sitios virtuales."
+            },
+            {
+                question: "El encabezado de petición HTTP que sirve para especificar el nombre y versión del navegador es:",
+                options: [
+                    "user-version.",
+                    "referer.",
+                    "user-agent.",
+                    "version."
+                ],
+                correct: 2,
+                explanation: "User-Agent informa al servidor del navegador, su versión, el motor de renderizado y el sistema operativo del cliente. Referer indica la página desde la que se llegó; user-version y version no son cabeceras HTTP."
+            },
+            {
+                question: "Cuando un navegador web solicita a un servidor web, una página web formada por el documento html e incluyendo varias imágenes.",
+                options: [
+                    "El navegador envía un mensaje de petición para el documento html y otro para solicitar de todas las imágenes (siempre que sean del mismo tipo).",
+                    "El navegador envía un solo mensaje de petición y el servidor le envía una respuesta con el documento html y otra respuesta por cada imagen.",
+                    "El navegador envía un solo mensaje de petición y el servidor le envía una respuesta con el documento html y otra respuesta que incluye todas las imágenes.",
+                    "El navegador envía un mensaje de petición por cada imagen."
+                ],
+                correct: 3,
+                explanation: "Tras recibir y analizar el HTML inicial, el navegador realiza una petición HTTP INDEPENDIENTE por cada recurso enlazado (imágenes, CSS, scripts...), además de la petición del propio documento. El servidor no agrupa las imágenes en una única respuesta."
+            },
+            {
+                question: "La directiva \"Allow from 10\" es incorrecta porqué detrás de Allow from hay que escribir una dirección IP o un nombre de dominio. ¿Verdadero o Falso?",
+                options: [
+                    "Verdadero",
+                    "Falso"
+                ],
+                correct: 1,
+                explanation: "Falso. Allow from admite direcciones IP PARCIALES para designar redes completas: escribir «Allow from 10» es válido y autoriza todo el rango 10.0.0.0/8. No hace falta una IP completa ni un nombre de dominio. (Directiva clásica de Apache 2.2; en 2.4 se usa Require ip)."
+            },
+            {
+                question: "Escribe en minúsculas el nombre de la directiva de Apache que sirve para establecer que todos los archivos de un sitio web están bajo una determinada carpeta llamada _______.",
+                options: [
+                    "documentroot",
+                    "directoryindex",
+                    "serverroot",
+                    "documentindex"
+                ],
+                correct: 0,
+                explanation: "DocumentRoot —escrito en minúsculas, «documentroot», como pide el enunciado— define la ruta del directorio raíz desde el que Apache sirve los contenidos del sitio. Ojo: el corrector de Moodle compara cadenas literalmente y es sensible a mayúsculas, así que «DocumentRoot» no se daría por válido. Nota: era respuesta corta; aquí se ofrece como opción múltiple."
+            },
+            {
+                question: "La directiva de configuración Apache \"keepalive\" establece:",
+                options: [
+                    "El tiempo máximo que puede durar una conexión HTTP con un cliente.",
+                    "El número máximo de recursos que pueden ser enviados por el servidor en un mensaje de respuesta.",
+                    "Si se mantiene una conexión con un cliente para la petición y envío de todos los recursos de una página.",
+                    "El tiempo máximo que puede transcurrir desde que un cliente hace una petición hasta que hace la siguiente."
+                ],
+                correct: 2,
+                explanation: "KeepAlive (On/Off) activa las conexiones persistentes HTTP: reutiliza una misma conexión TCP para pedir y recibir todos los recursos de una página en lugar de abrir una nueva por cada uno. La opción d describe KeepAliveTimeout y la b, MaxKeepAliveRequests."
+            },
+            {
+                question: "Cuando en un navegador escribimos en la URL http://www.eduación.es nos conectamos con el puerto número _______ TCP del servidor.",
+                options: [
+                    "80",
+                    "443",
+                    "8080",
+                    "53"
+                ],
+                correct: 0,
+                explanation: "Al usar http:// sin especificar puerto, el navegador conecta por defecto al puerto 80 TCP. El 443 corresponde a https:// (Test 2), el 8080 es una alternativa habitual y el 53 es DNS. Nota: era una pregunta de respuesta corta/numérica; aquí se ofrece como opción múltiple."
+            },
+            {
+                question: "WWW es:",
+                options: [
+                    "Un lenguaje de descripción de páginas web.",
+                    "Uno protocolo de transmisión de páginas web.",
+                    "El nombre de protocolo usado en la URL de una página web.",
+                    "Una red de documentos."
+                ],
+                correct: 3,
+                explanation: "La World Wide Web es un sistema o red mundial de documentos de hipertexto interconectados accesibles a través de Internet. HTML es el lenguaje de marcado y HTTP el protocolo de transferencia; WWW no es ni lo uno ni lo otro."
+            }
         ]
     }
 };
