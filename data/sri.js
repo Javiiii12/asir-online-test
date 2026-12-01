@@ -328,5 +328,112 @@ export const questionsSRI = {
                 explanation: "La sintaxis es alias IN CNAME nombre_real: el campo propietario (a la izquierda) contiene siempre el alias que apunta al nombre canónico o real del equipo."
             }
         ]
+    },
+
+    "Unidad de Trabajo 3.- Instalación y configuración del servicio HTTP": {
+        "Test 1": [
+            {
+                question: "El comando de Linux incluido en la distribución de Apache que sirve para activar un módulo apache es _______.",
+                options: [
+                    "a2enmod",
+                    "a2dismod",
+                    "a2ensite",
+                    "apache2ctl"
+                ],
+                correct: 0,
+                explanation: "a2enmod (Apache2 Enable Module) habilita un módulo en Debian/Ubuntu creando el enlace simbólico desde /etc/apache2/mods-available/ hacia /etc/apache2/mods-enabled/. Su opuesto es a2dismod, a2ensite hace lo propio con los sitios y apache2ctl gestiona el servicio. Nota: en el cuestionario original era respuesta corta; aquí se ofrece como opción múltiple."
+            },
+            {
+                question: "Escribe en mayúsculas el nombre del método de petición HTTP que se utiliza cuando el navegador solicita una página web al tener rellenado un formulario y pulsar un botón ENVIAR: _______.",
+                options: [
+                    "POST",
+                    "GET",
+                    "PUT",
+                    "HEAD"
+                ],
+                correct: 0,
+                explanation: "POST envía los datos del formulario dentro del CUERPO de la petición; GET los adjuntaría a la URL. Ojo: el corrector de Moodle compara cadenas literalmente y pide el método en MAYÚSCULAS, así que «post» en minúsculas no se daría por válido. Nota: era respuesta corta; aquí se ofrece como opción múltiple."
+            },
+            {
+                question: "Para iniciar el servidor Apache en Linux Debian/Ubuntu podemos ejecutar el comando \"sudo /etc/init.d apache2 start\". ¿Verdadero o Falso?",
+                options: [
+                    "Verdadero",
+                    "Falso"
+                ],
+                correct: 1,
+                explanation: "Falso. Falta una barra (/) entre init.d y apache2: el comando correcto es sudo /etc/init.d/apache2 start. En sistemas con systemd se usa sudo systemctl start apache2."
+            },
+            {
+                question: "Los servidores virtuales basados en direcciones IP permiten que el servidor Apache pueda utilizar una misma dirección IP para escuchar las peticiones sobre varios servidores virtuales. ¿Verdadero o Falso?",
+                options: [
+                    "Verdadero",
+                    "Falso"
+                ],
+                correct: 1,
+                explanation: "Falso. Compartir UNA misma IP entre varios sitios es propio de los servidores virtuales basados en NOMBRE (cabecera Host). Los basados en IP requieren una dirección IP distinta para cada servidor virtual."
+            },
+            {
+                question: "Para que el servidor Apache establezca las directivas del archivo /etc/apache2/ports.conf es necesario que haya una directiva include para ese archivo dentro del /etc/apache2/apache2.conf. ¿Verdadero o Falso?",
+                options: [
+                    "Verdadero",
+                    "Falso"
+                ],
+                correct: 0,
+                explanation: "Verdadero. apache2.conf es el archivo principal de configuración y debe incluir ports.conf mediante una directiva Include para que Apache cargue los puertos de escucha definidos en él."
+            },
+            {
+                question: "En la URL http://http.pc.ejemplo.com/index.html, el nombre del equipo servidor es pc.ejemplo.com. ¿Verdadero o Falso?",
+                options: [
+                    "Verdadero",
+                    "Falso"
+                ],
+                correct: 1,
+                explanation: "Falso. El FQDN completo del servidor es http.pc.ejemplo.com: «http» es el hostname del equipo y «pc.ejemplo.com» es el dominio. Decir que el nombre del equipo es pc.ejemplo.com confunde dominio con host."
+            },
+            {
+                question: "No se pueden crear servidores virtuales en Apache si no hay establecida una directiva NameVirtualHost indicando direcciones IP y puerto de escucha para los servidores virtuales. ¿Verdadero o Falso?",
+                options: [
+                    "Verdadero",
+                    "Falso"
+                ],
+                correct: 0,
+                explanation: "Verdadero SEGÚN EL CRITERIO CORREGIDO de este test, basado en el temario clásico de Apache 2.2, donde era obligatorio declarar NameVirtualHost *:80 antes de definir bloques <VirtualHost> basados en nombre. En Apache 2.4 la directiva está obsoleta y ya no hace falta. Ojo: en la captura la opción «Falso» aparece marcada como incorrecta."
+            },
+            {
+                question: "El número de fichas o pestañas que hay en la ventana principal de configuración del servidor Apache es _______.",
+                options: [
+                    "3",
+                    "4",
+                    "5",
+                    "6"
+                ],
+                correct: 0,
+                explanation: "En el módulo Apache de Webmin —la herramienta gráfica utilizada en el resto del temario— la ventana principal muestra 3 pestañas: Servidores virtuales existentes, Crear servidor virtual y Configuración global. Ojo: introducir «4» se evaluó como incorrecto en Moodle. Nota: era una pregunta de respuesta corta/numérica; aquí se ofrece como opción múltiple."
+            },
+            {
+                question: "Señala cuáles de los siguientes navegadores web tienen distribución para sistemas Linux:",
+                options: [
+                    "Safari.",
+                    "Explorer.",
+                    "Firefox.",
+                    "Opera.",
+                    "Konqueror.",
+                    "Chrome."
+                ],
+                correct: [2, 3, 4, 5],
+                explanation: "Firefox, Opera, Konqueror (el navegador integrado de KDE) y Chrome tienen versión nativa para GNU/Linux. Safari es exclusivo de los sistemas de Apple e Internet Explorer de Windows. Hay que marcar las cuatro."
+            },
+            {
+                question: "Los códigos de respuestas HTTP que indican un error de servidor comienzan por el número _______.",
+                options: [
+                    "5",
+                    "4",
+                    "3",
+                    "2"
+                ],
+                correct: 0,
+                explanation: "La serie 5xx (500 Internal Server Error, 503 Service Unavailable...) señala errores producidos EN el servidor. La serie 4xx son errores del cliente (404 Not Found), 3xx redirecciones, 2xx éxito y 1xx mensajes informativos. Nota: era respuesta corta; aquí se ofrece como opción múltiple."
+            }
+        ]
     }
 };
