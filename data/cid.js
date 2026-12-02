@@ -109,5 +109,113 @@ export const questionsCID = {
                 explanation: "Verdadero. Las Secure Web Gateways (SWG) actúan como filtro entre los usuarios y la web para bloquear amenazas y evitar la exfiltración de datos."
             }
         ]
+    },
+
+    "Unidad de Trabajo 2. Identificación electrónica": {
+        "Test 1": [
+            {
+                question: "¿Qué aplicación, de las siguientes, se asocia a menudo con la gestión de proyectos y permite la colaboración en documentos y hojas de cálculo?",
+                options: [
+                    "Zoho Docs.",
+                    "Etherpard.",
+                    "Notion.",
+                    "Only Office."
+                ],
+                correct: 2,
+                explanation: "Notion combina gestión de proyectos, notas y bases de datos con edición colaborativa de documentos y tablas. Zoho Docs y ONLYOFFICE son suites ofimáticas más centradas en documentos, y «Etherpard» parece una errata de Etherpad, un editor de texto colaborativo."
+            },
+            {
+                question: "¿Cuáles son algunos aspectos clave de la seguridad en el ámbito digital?",
+                options: [
+                    "La protección de datos, actualizaciones y parches.",
+                    "Todas son correctas.",
+                    "La protección de datos, firewalls y antivirus.",
+                    "La gestión de contraseñas, respuesta a incidentes."
+                ],
+                correct: 1,
+                explanation: "Todas son correctas: la seguridad digital abarca la protección de datos, las actualizaciones y parches, los firewalls y antivirus, la gestión de contraseñas y la respuesta a incidentes."
+            },
+            {
+                question: "¿Cuáles son tipos de licencias Creative Commons?",
+                options: [
+                    "Cecil B. De Mille.",
+                    "CC BY-SA.",
+                    "CC-XI.",
+                    "CC BY-ND."
+                ],
+                correct: [1, 3],
+                explanation: "CC BY-SA (Reconocimiento-CompartirIgual) y CC BY-ND (Reconocimiento-SinObrasDerivadas) son licencias Creative Commons válidas. «Cecil B. De Mille» es un director de cine y «CC-XI» no existe: son distractores."
+            },
+            {
+                question: "¿Cuáles son datos biométricos?",
+                options: [
+                    "Muestras de sangre.",
+                    "Reconocimiento de las venas de la mano.",
+                    "Reconocimiento de marcha.",
+                    "DNI o pasaporte."
+                ],
+                correct: [1, 2],
+                explanation: "El reconocimiento del patrón de venas de la mano y el reconocimiento de la marcha son datos biométricos (rasgos físicos o conductuales medibles para identificar a una persona). Una muestra de sangre es una muestra biológica (dato genético/sanitario) y el DNI o pasaporte son documentos, no biometría."
+            },
+            {
+                question: "¿Qué herramienta es una extensión de navegador que califica la credibilidad de los sitios web de noticias?",
+                options: [
+                    "Newssave.",
+                    "Newsguard.",
+                    "Isengard."
+                ],
+                correct: 1,
+                explanation: "NewsGuard es una extensión de navegador que analiza y puntúa la credibilidad y transparencia de los sitios de noticias. «Newssave» e «Isengard» (la fortaleza de El Señor de los Anillos) son distractores."
+            },
+            {
+                question: "¿Qué aplicaciones son gestores de contraseñas?",
+                options: [
+                    "Dashlane.",
+                    "LoisLane.",
+                    "Passave.",
+                    "LastPass."
+                ],
+                correct: [0, 3],
+                explanation: "Dashlane y LastPass son gestores de contraseñas reales. «LoisLane» (Lois Lane, el personaje de Superman) y «Passave» son distractores."
+            },
+            {
+                question: "El SEO positivo es:",
+                options: [
+                    "Una aplicación en línea bancaaria.",
+                    "Es una estrategia que se utiliza para asegurarse de que los resultados de búsqueda en Internet estén llenos de contenido positivo sobre la entidad.",
+                    "Ayuda a que la información negativa sea más visible.",
+                    "Ayuda a que la información negativa sea menos visible."
+                ],
+                correct: [1, 3],
+                explanation: "El SEO positivo (o SEO de reputación) busca poblar los resultados de búsqueda con contenido favorable y, con ello, desplazar y reducir la visibilidad de la información negativa. La c dice justo lo contrario y la a es un distractor."
+            },
+            {
+                question: "Las plataformas de comunicación en línea a menudo admiten una amplia gama de contenido multimedia, lo que no permite compartir experiencias visuales y auditivas.",
+                options: [
+                    "Verdadero",
+                    "Falso"
+                ],
+                correct: 1,
+                explanation: "Falso. Admitir una amplia gama de contenido multimedia es precisamente lo que SÍ permite compartir experiencias visuales y auditivas; el «no» del enunciado contradice su propia primera parte."
+            },
+            {
+                question: "La aplicación Tumblr se utiliza para publicar blogs, imágenes, vídeos y contenido multimedia variado.",
+                options: [
+                    "Verdadero",
+                    "Falso"
+                ],
+                correct: 0,
+                explanation: "Verdadero. Tumblr es una plataforma de microblogging que permite publicar entradas de blog acompañadas de imágenes, vídeos, GIFs y otros contenidos multimedia."
+            },
+            {
+                question: "¿Los Wallets de identidad digital permiten a los usuarios almacenar su identidad digital en un formato seguro?",
+                options: [
+                    "Verdadero",
+                    "Falso"
+                ],
+                correct: 0,
+                explanation: "Verdadero. Un wallet (monedero) de identidad digital guarda credenciales, certificados y atributos identificativos de forma cifrada y bajo el control del usuario, permitiendo presentarlos de forma selectiva y segura."
+            }
+        ]
     }
 };
