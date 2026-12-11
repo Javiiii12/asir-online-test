@@ -1347,6 +1347,72 @@ export const questionsPAR = {
                 ],
                 correct: 1,
                 explanation: "Falso, un router mira la dirección IP destino y solo envía por el puerto correspondiente de su tabla de enrutamiento."
+            },
+            {
+                question: "Un router ADSL:",
+                options: [
+                    "Es un concentrador con la función modem",
+                    "Nos permite conectarnos a la línea del ISP",
+                    "No existe",
+                    "Está descatalogado actualmente debido a los cable-modem"
+                ],
+                correct: 1,
+                explanation: "Un router ADSL integra un módem ADSL que modula y demodula la señal sobre el par de cobre telefónico, permitiendo conectar la LAN a la línea del proveedor de servicios (ISP). No es un concentrador (hub) ni ha sido sustituido por cable-módems, sino mayoritariamente por equipos ONT de fibra óptica."
+            },
+            {
+                question: "El software IOS de los router:",
+                options: [
+                    "Solamente se puede actualizar desde un archivo interno al router",
+                    "Se puede actualizar desde un servidor externo al router.",
+                    "Los routers no tienen sistema operativo.",
+                    "No se puede actualizar."
+                ],
+                correct: 1,
+                explanation: "Cisco IOS (Internetwork Operating System) es el sistema operativo de los routers Cisco y puede actualizarse transfiriendo una nueva imagen a su memoria Flash desde un servidor externo de la red, habitualmente mediante TFTP, FTP o SCP."
+            },
+            {
+                question: "ACLs",
+                options: [
+                    "Se pueden aplicar a la entrada o a la salida de una interfaz",
+                    "Las reglas prohibitivas se ponen antes de las reglas permisivas",
+                    "Las reglas permisivas se ponen antes de las reglas prohibitivas",
+                    "Se aconseja poner al menos una regla permisiva en la mayoría de los sistemas"
+                ],
+                correct: [0, 1, 3],
+                explanation: "Las ACLs se asocian a una interfaz indicando tráfico entrante (in) o saliente (out); las reglas se evalúan secuencialmente, por lo que los bloqueos ESPECÍFICOS (deny) se colocan antes que los permisos generales; y conviene al menos una regla permisiva porque toda ACL termina con un «deny any» implícito. Ojo: en el Test 2 se afirmaba lo contrario sobre el orden («las reglas permisivas se suelen poner antes de las prohibitivas»); conviven ambos criterios según se hable de reglas específicas o generales. La c es la afirmación contraria a la b y no se marca."
+            },
+            {
+                question: "Los routers domésticos (típicos para conexión de hogar)",
+                options: [
+                    "Suelen venir configurados de fábrica",
+                    "La WAN suele tener asignada una IP del tipo 192.168.0.1",
+                    "Todas las anteriores",
+                    "El servicio DHCP suele venir desactivado por seguridad"
+                ],
+                correct: 0,
+                explanation: "Los routers domésticos vienen preconfigurados de fábrica para funcionar nada más conectarlos. 192.168.0.1 es una IP PRIVADA de la interfaz LAN (puerta de enlace interna), no de la WAN, y el DHCP viene ACTIVADO por defecto para asignar direcciones a los equipos del hogar; por eso «Todas las anteriores» no puede ser la respuesta."
+            },
+            {
+                question: "Ruta estática",
+                options: [
+                    "Es una ruta no configurable",
+                    "Todas las anteriores",
+                    "Es una ruta predeterminada",
+                    "Es una ruta configurada manualmente"
+                ],
+                correct: 3,
+                explanation: "Una ruta estática es la que el administrador define e introduce manualmente en la tabla de enrutamiento (por ejemplo con el comando ip route), frente a las rutas dinámicas aprendidas automáticamente mediante protocolos de enrutamiento. No es necesariamente la ruta predeterminada ni una ruta no configurable."
+            },
+            {
+                question: "¿Cuál de las siguientes no es un tipo de ruta de una tabla de enrutamiento?",
+                options: [
+                    "A redes aprendidas del entorno o dinámicas",
+                    "A redes asignadas manualmente o estáticas",
+                    "A redes calculadas a partir de otras rutas",
+                    "A redes conectadas directamente"
+                ],
+                correct: 2,
+                explanation: "Las rutas de una tabla de enrutamiento proceden de tres orígenes: redes conectadas directamente (interfaces activas del propio router), rutas estáticas (configuradas a mano) y rutas dinámicas (aprendidas de otros routers). No existen rutas «calculadas a partir de otras rutas»."
             }
         ]
     },
