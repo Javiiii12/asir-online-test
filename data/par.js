@@ -1219,6 +1219,26 @@ export const questionsPAR = {
                 ],
                 correct: 3,
                 explanation: "Las reglas se procesan en orden secuencial; por ello, se definen los permisos específicos antes de los bloqueos generales, y se asocian al flujo de datos (entrada/salida) de la interfaz."
+            },
+            {
+                question: "Routers en las WAN",
+                options: [
+                    "Se comunican básicamente con otros routers",
+                    "Son máquinas con CPU, memoria y sistema operativo",
+                    "Todas las anteriores",
+                    "Suelen admitir configuración a través de herramientas gráficas, entorno web, SNMP."
+                ],
+                correct: 2,
+                explanation: "Los routers de redes de área extensa (WAN) interconectan redes comunicándose principalmente con otros routers, cuentan con arquitectura interna completa (CPU, memoria y sistema operativo propio) y admiten administración por CLI, entornos gráficos/web y protocolos como SNMP. Las tres afirmaciones son correctas."
+            },
+            {
+                question: "Los routers en las LAN suelen tener el mismo tipo de conexiones que en las redes WAN. ¿Verdadero o falso?",
+                options: [
+                    "Verdadero",
+                    "Falso"
+                ],
+                correct: 1,
+                explanation: "Falso. En las LAN predominan las conexiones Ethernet (RJ-45) e inalámbricas (Wi-Fi), mientras que en las WAN se emplean interfaces y enlaces específicos de larga distancia o de operador (enlaces serie, fibra óptica con transceptores SFP, xDSL, etc.)."
             }
         ],
         "Test 3": [
