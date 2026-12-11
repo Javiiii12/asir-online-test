@@ -1063,6 +1063,50 @@ export const questionsPAR = {
                 ],
                 correct: 1,
                 explanation: "A diferencia de un hub, un router analiza la dirección de destino y solo reenvía el paquete por la interfaz necesaria según su tabla de rutas."
+            },
+            {
+                question: "Entre los componentes de un router está:",
+                options: [
+                    "Teclado",
+                    "CPU",
+                    "Lector CD",
+                    "Pantalla"
+                ],
+                correct: 1,
+                explanation: "Un router es un dispositivo de red dedicado con una arquitectura interna similar a la de un ordenador (CPU, RAM, ROM, Flash y NVRAM), pero carece de periféricos de usuario como teclado, pantalla o lector de CD. Complementa a «Los componentes básicos de un router son:» del Test 2."
+            },
+            {
+                question: "Ruta predeterminada",
+                options: [
+                    "En IPv4 es 0.0.0.0/0",
+                    "Es la ruta por defecto",
+                    "En IPv6 es ::/0",
+                    "Todas las anteriores"
+                ],
+                correct: 3,
+                explanation: "La ruta predeterminada (default route) actúa como ruta de último recurso cuando el router no encuentra una coincidencia específica en su tabla de enrutamiento: se representa como 0.0.0.0/0 en IPv4 y ::/0 en IPv6. En el Test 1 del Tema 4 se pregunta únicamente por la notación IPv6."
+            },
+            {
+                question: "ACLs",
+                options: [
+                    "Importa el orden de las reglas",
+                    "Es un conjunto de reglas",
+                    "Pueden ser permisivas o prohibitivas",
+                    "Deben contener al menos 2 reglas"
+                ],
+                correct: [0, 1, 2],
+                explanation: "Una ACL es un conjunto de reglas que se evalúan secuencialmente de arriba hacia abajo (el orden determina qué regla se aplica primero) para permitir o denegar paquetes. La d es falsa: una ACL puede estar formada por una sola regla. Es la versión en selección múltiple real de la pregunta «Sobre las ACLs...» del Test 1, cuya respuesta era la opción combinada «Las opciones A y B son correctas»."
+            },
+            {
+                question: "Interfaces de un router",
+                options: [
+                    "Lo normal es que tengan 2 o más interfaces",
+                    "Todas las anteriores",
+                    "Cada interfaz pertenece a una red diferente",
+                    "Las interfaces pueden ser RJ-45, WIFI, fibra óptica."
+                ],
+                correct: 1,
+                explanation: "Al encargarse de interconectar redes distintas, un router dispone habitualmente de dos o más interfaces configuradas en subredes diferentes, pudiendo combinar medios físicos e inalámbricos como Ethernet (RJ-45), fibra óptica o Wi-Fi."
             }
         ],
         "Test 2": [
